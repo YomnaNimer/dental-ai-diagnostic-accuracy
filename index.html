@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive educational calculator for evaluating diagnostic accuracy in dental AI studies.">
-  <title>Dental AI Diagnostic Accuracy Calculator</title>
+  <meta name="description" content="Interactive educational calculator for periodontal screening and general diagnostic accuracy studies.">
+  <title>Periodontal Screening Diagnostic Accuracy Calculator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
     <div>
       <span class="brand-mark">YN</span>
       <span>
-        <strong>Dental AI Evaluation Lab</strong>
-        <small>Diagnostic accuracy calculator</small>
+        <strong>Periodontal Screening Lab</strong>
+        <small>PSR and diagnostic accuracy calculator</small>
       </span>
     </div>
     <a href="https://github.com/YomnaNimer/dental-ai-diagnostic-accuracy">GitHub repository</a>
@@ -23,13 +23,47 @@
     <section class="intro">
       <div>
         <p class="kicker">Interactive Research Tool</p>
-        <h1>Evaluate a dental AI diagnostic test.</h1>
-        <p>Enter confusion-matrix counts to calculate sensitivity, specificity, predictive values, accuracy, prevalence, and F1 score. The fictional example represents an AI model screening bitewing radiographs for interproximal caries.</p>
+        <h1>Evaluate periodontal screening performance.</h1>
+        <p>Use a fictional Periodontal Screening and Recording (PSR) study to calculate sensitivity, specificity, predictive values, accuracy, prevalence, and F1 score. The same confusion-matrix calculator can also evaluate any binary screening test or classifier.</p>
       </div>
       <aside>
         <strong>Educational use only</strong>
         <p>This calculator uses aggregate fictional data. It does not provide a diagnosis or validate a model for clinical use.</p>
       </aside>
+    </section>
+
+    <section class="psr-section" aria-label="PSR sextant scoring demonstration">
+      <div class="psr-heading">
+        <div>
+          <p class="kicker">PSR Demonstration</p>
+          <h2>Record the highest code in each sextant</h2>
+          <p>Select fictional sextant codes. This demonstration treats a highest PSR code of 3 or 4 as a positive periodontal screen requiring further assessment.</p>
+        </div>
+        <div class="psr-result">
+          <span>Highest PSR code</span>
+          <strong id="highest-psr">4</strong>
+          <b id="psr-screen-result">Screen positive</b>
+        </div>
+      </div>
+
+      <div class="sextant-grid">
+        <label><span>Upper right</span><select class="psr-select"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+        <label><span>Upper anterior</span><select class="psr-select"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label><span>Upper left</span><select class="psr-select"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+        <label><span>Lower left</span><select class="psr-select"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label><span>Lower anterior</span><select class="psr-select"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+        <label><span>Lower right</span><select class="psr-select"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      </div>
+
+      <div class="psr-guide">
+        <div><strong>0</strong><span>Healthy screening findings</span></div>
+        <div><strong>1</strong><span>Bleeding after probing</span></div>
+        <div><strong>2</strong><span>Calculus or defective margins</span></div>
+        <div><strong>3</strong><span>Coloured probe band partly visible</span></div>
+        <div><strong>4</strong><span>Coloured probe band not visible</span></div>
+        <div><strong>*</strong><span>Additional finding recorded separately</span></div>
+      </div>
+      <p class="psr-note">PSR is a screening system. A positive screen does not itself establish a periodontal diagnosis or stage; comprehensive periodontal assessment remains necessary.</p>
     </section>
 
     <section class="tool-layout" aria-label="Diagnostic accuracy calculator">
@@ -43,7 +77,7 @@
         </div>
 
         <div class="preset-row" aria-label="Example datasets">
-          <button class="preset active" type="button" data-preset="balanced">Bitewing AI example</button>
+          <button class="preset active" type="button" data-preset="balanced">PSR ≥ 3 example</button>
           <button class="preset" type="button" data-preset="screening">High-sensitivity screening</button>
           <button class="preset" type="button" data-preset="specific">High-specificity review</button>
         </div>
@@ -51,22 +85,22 @@
         <div class="input-grid">
           <label class="tp">
             <span>True Positive (TP)</span>
-            <small>Caries present, AI flags caries</small>
+            <small>Disease present, PSR screen positive</small>
             <input id="tp" type="number" min="0" step="1" value="72">
           </label>
           <label class="fp">
             <span>False Positive (FP)</span>
-            <small>No caries, AI flags caries</small>
+            <small>Disease absent, PSR screen positive</small>
             <input id="fp" type="number" min="0" step="1" value="18">
           </label>
           <label class="fn">
             <span>False Negative (FN)</span>
-            <small>Caries present, AI misses caries</small>
+            <small>Disease present, PSR screen negative</small>
             <input id="fn" type="number" min="0" step="1" value="8">
           </label>
           <label class="tn">
             <span>True Negative (TN)</span>
-            <small>No caries, AI does not flag caries</small>
+            <small>Disease absent, PSR screen negative</small>
             <input id="tn" type="number" min="0" step="1" value="102">
           </label>
         </div>
@@ -85,12 +119,12 @@
 
         <div class="matrix" aria-label="Confusion matrix">
           <span></span>
-          <strong>Reference: caries</strong>
-          <strong>Reference: no caries</strong>
-          <strong>AI positive</strong>
+          <strong>Reference: disease</strong>
+          <strong>Reference: no disease</strong>
+          <strong>PSR positive</strong>
           <div class="matrix-cell tp"><span>True positive</span><b id="matrix-tp">72</b></div>
           <div class="matrix-cell fp"><span>False positive</span><b id="matrix-fp">18</b></div>
-          <strong>AI negative</strong>
+          <strong>PSR negative</strong>
           <div class="matrix-cell fn"><span>False negative</span><b id="matrix-fn">8</b></div>
           <div class="matrix-cell tn"><span>True negative</span><b id="matrix-tn">102</b></div>
         </div>
@@ -114,17 +148,17 @@
         <article>
           <strong id="sensitivity-text">90.0%</strong>
           <h3>Sensitivity</h3>
-          <p>Among radiographs with caries, the proportion correctly flagged by the AI.</p>
+          <p>Among patients with periodontal disease on comprehensive examination, the proportion with a positive PSR screen.</p>
         </article>
         <article>
           <strong id="specificity-text">85.0%</strong>
           <h3>Specificity</h3>
-          <p>Among radiographs without caries, the proportion correctly left unflagged.</p>
+          <p>Among patients without periodontal disease on comprehensive examination, the proportion with a negative PSR screen.</p>
         </article>
         <article>
           <strong id="predictive-text">80.0% / 92.7%</strong>
           <h3>PPV and NPV</h3>
-          <p>The reliability of positive and negative AI results in this fictional study sample.</p>
+          <p>The reliability of positive and negative PSR screening results in this fictional study sample.</p>
         </article>
       </div>
       <p class="research-note" id="research-note"></p>

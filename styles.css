@@ -152,6 +152,110 @@ h2 {
   gap: 18px;
 }
 
+.psr-section {
+  margin-bottom: 18px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.psr-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 24px;
+  align-items: center;
+}
+
+.psr-heading p:not(.kicker),
+.psr-note {
+  color: var(--muted);
+}
+
+.psr-result {
+  padding: 16px;
+  color: var(--white);
+  background: var(--teal-dark);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.psr-result span,
+.psr-result strong,
+.psr-result b {
+  display: block;
+}
+
+.psr-result strong {
+  color: #f1c36e;
+  font-size: 2.6rem;
+}
+
+.psr-result b.negative {
+  color: #bde4d8;
+}
+
+.sextant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.sextant-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.sextant-grid select {
+  width: 58px;
+  padding: 7px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-weight: 800;
+}
+
+.psr-guide {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.psr-guide div {
+  padding: 11px;
+  border-top: 3px solid var(--gold);
+  background: var(--surface);
+}
+
+.psr-guide strong,
+.psr-guide span {
+  display: block;
+}
+
+.psr-guide strong {
+  color: var(--teal-dark);
+  font-size: 1.25rem;
+}
+
+.psr-guide span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.psr-note {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
 .input-panel,
 .matrix-panel {
   padding: 24px;
@@ -431,8 +535,17 @@ footer p {
 @media (max-width: 800px) {
   .intro,
   .tool-layout,
-  .methods-section {
+  .methods-section,
+  .psr-heading {
     grid-template-columns: 1fr;
+  }
+
+  .sextant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .psr-guide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .interpretation-grid {
@@ -460,8 +573,13 @@ footer p {
 
   .input-grid,
   .metric-grid,
-  .methods-section dl {
+  .methods-section dl,
+  .sextant-grid {
     grid-template-columns: 1fr;
+  }
+
+  .psr-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .matrix {

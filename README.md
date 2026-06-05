@@ -1,35 +1,45 @@
-# Dental AI Diagnostic Accuracy Calculator
+# Periodontal Screening Diagnostic Accuracy Calculator
 
-An interactive research portfolio project for evaluating the diagnostic performance of a fictional dental-radiology AI model.
+An interactive dental research portfolio project demonstrating Periodontal Screening and Recording (PSR) alongside a general-purpose diagnostic accuracy calculator.
 
-The browser-based calculator accepts confusion-matrix counts and calculates:
+The fictional validation example compares a positive periodontal screen, defined as a highest sextant code of `PSR >= 3`, with a comprehensive periodontal examination used as the reference standard.
 
-- sensitivity
-- specificity
-- positive predictive value (PPV)
-- negative predictive value (NPV)
-- accuracy
-- F1 score
-- sample prevalence
+The project uses fictional aggregate data only. It is not a clinical protocol, diagnostic device, or substitute for a comprehensive periodontal assessment.
 
-The demonstration uses fictional aggregate data for an AI model screening bitewing radiographs for interproximal caries. It does not use patient data and must not be used for diagnosis.
+## What The Interactive Tool Does
 
-## Interactive Calculator
+Open `index.html` in a browser. No server is required.
 
-Open `index.html` in a browser. No server or installation is required.
+The tool includes:
 
-The calculator includes:
+- six PSR sextant selectors
+- automatic display of the highest PSR code
+- a fictional positive/negative screen interpretation using `PSR >= 3`
+- editable true-positive, false-positive, true-negative, and false-negative counts
+- sensitivity, specificity, PPV, NPV, accuracy, F1 score, and prevalence
+- three example screening presets
+- a live confusion matrix and plain-language interpretations
 
-- live confusion-matrix inputs
-- automatic metric calculation
-- visual performance bars
-- three fictional study presets
-- plain-language interpretations
-- responsive desktop and mobile layouts
+Although the demonstration is periodontal, the confusion-matrix calculator can evaluate any binary screening test or classifier.
 
-## Fictional Study Example
+## PSR Demonstration
 
-The primary example represents 200 bitewing radiographs reviewed against a fictional reference standard:
+PSR records the highest screening code in each sextant:
+
+| Code | Simplified description used in this demonstration |
+|---|---|
+| 0 | Healthy screening findings |
+| 1 | Bleeding after probing |
+| 2 | Calculus or defective restorative margins |
+| 3 | Coloured probe band partly visible |
+| 4 | Coloured probe band not visible |
+| * | Additional finding recorded separately |
+
+In this portfolio example, a highest code of 3 or 4 is treated as a positive screen requiring further periodontal assessment. This threshold is an explicit analytic choice for the fictional validation exercise; PSR does not itself provide a complete periodontal diagnosis or stage.
+
+## Fictional Validation Example
+
+The example represents 200 fictional patients:
 
 | Result | Count |
 |---|---:|
@@ -47,29 +57,27 @@ Calculated results:
 - Accuracy: 87.0%
 - F1 score: 84.7%
 
-These values are educational examples, not results from a real clinical study.
-
 ## Results Figures
 
 ### Diagnostic Performance
 
-![Fictional bitewing AI diagnostic performance](figures/diagnostic_performance_summary.png)
+![Fictional PSR periodontal screening performance](figures/diagnostic_performance_summary.png)
 
-The model detects 90% of caries-positive radiographs in the fictional sample. Its 85% specificity indicates that false-positive flags remain relevant when considering clinical workflow and unnecessary review.
+At the fictional `PSR >= 3` cutoff, the screen identifies 90% of patients classified as having periodontal disease by the reference examination and correctly screens negative 85% of those without disease.
 
 ### Confusion Matrix
 
-![Fictional bitewing AI confusion matrix](figures/fictional_confusion_matrix.png)
+![Fictional PSR screening confusion matrix](figures/fictional_confusion_matrix.png)
 
-The confusion matrix makes the model's errors visible. False negatives are especially important in a screening setting because a missed proximal lesion could delay clinical review.
+The confusion matrix makes screening errors visible. False negatives are particularly important because disease may be present even when the screening result is negative.
 
-### Threshold Trade-Off
+### PSR Cutoff Trade-Off
 
-![Fictional AI threshold trade-off](figures/threshold_tradeoff.png)
+![Fictional PSR cutoff trade-off](figures/threshold_tradeoff.png)
 
-Changing an AI classification threshold changes its clinical behavior. Lower thresholds generally increase sensitivity but may generate more false-positive flags. Threshold selection should reflect the intended clinical role and consequences of each error type.
+The fictional cutoff analysis demonstrates a general screening principle: lower cutoffs increase sensitivity but reduce specificity, while higher cutoffs do the opposite. The intended use and consequences of missed disease versus unnecessary follow-up should guide a validation study.
 
-## Reproduce the Analysis
+## Reproduce The Analysis
 
 Install dependencies:
 
@@ -77,19 +85,19 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Generate all figures and the written results:
+Generate all figures and `RESULTS.md`:
 
 ```bash
 python src/generate_analysis.py
 ```
 
-Run the Python metric verification:
+Run the Python verification:
 
 ```bash
 python tests/test_analysis.py
 ```
 
-The JavaScript formula test can also be run on a computer with Node.js:
+The JavaScript formula test can also be run where Node.js is installed:
 
 ```bash
 node tests/test_metrics.js
@@ -104,8 +112,8 @@ dental-ai-diagnostic-accuracy/
   metrics.js
   app.js
   data/
-    fictional_bitewing_counts.csv
-    fictional_threshold_performance.csv
+    fictional_periodontal_counts.csv
+    fictional_psr_cutoff_performance.csv
   figures/
     diagnostic_performance_summary.png
     fictional_confusion_matrix.png
@@ -120,24 +128,19 @@ dental-ai-diagnostic-accuracy/
 
 ## Research Interpretation
 
-Diagnostic accuracy cannot be represented by one number alone:
-
-- Sensitivity describes performance among people with the target condition.
-- Specificity describes performance among people without the target condition.
+- Sensitivity describes performance among patients with the target condition.
+- Specificity describes performance among patients without the target condition.
 - PPV and NPV depend on disease prevalence in the evaluated population.
-- Accuracy can be misleading when class distributions are highly imbalanced.
-- External validation is needed before performance can be generalized.
-- A dentist must interpret AI output alongside radiographic quality, clinical findings, and patient history.
+- Accuracy can be misleading when groups are imbalanced.
+- Screening performance depends on the chosen positive threshold and reference standard.
+- External validation is necessary before results can be generalized.
+- PSR is a screening approach and does not replace comprehensive periodontal charting, diagnosis, staging, or grading.
 
-## Portfolio Skills Demonstrated
+## Skills Demonstrated
 
-- dental-radiology research interpretation
+- periodontal screening interpretation
 - diagnostic accuracy statistics
 - JavaScript interface development
-- Python data analysis and visualization
+- Python analysis and visualization
 - reproducible research documentation
-- responsible communication of AI limitations
-
-## Important Limitation
-
-This repository is an educational portfolio demonstration using fictional aggregate data. It is not a medical device, clinical decision-support system, or substitute for professional diagnosis.
+- responsible communication of screening limitations

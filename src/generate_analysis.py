@@ -25,7 +25,7 @@ COLORS = {
 
 
 def read_counts() -> dict[str, int]:
-    with (DATA / "fictional_bitewing_counts.csv").open(newline="", encoding="utf-8") as handle:
+    with (DATA / "fictional_periodontal_counts.csv").open(newline="", encoding="utf-8") as handle:
         rows = csv.DictReader(handle)
         return {row["outcome"]: int(row["count"]) for row in rows}
 
@@ -72,7 +72,7 @@ def save_summary_plot(metrics: dict[str, float]) -> None:
     ax.grid(axis="x", color=COLORS["grid"], alpha=0.8)
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.set_title(
-        "Fictional bitewing AI diagnostic performance",
+        "Fictional PSR periodontal screening performance",
         loc="left",
         fontsize=20,
         fontweight="bold",
@@ -82,7 +82,7 @@ def save_summary_plot(metrics: dict[str, float]) -> None:
     ax.text(
         0,
         1.02,
-        "Example results for interproximal caries detection; n = 200 radiographs",
+        "PSR >= 3 compared with a comprehensive periodontal examination; n = 200 patients",
         transform=ax.transAxes,
         color=COLORS["muted"],
         fontsize=11,
@@ -114,8 +114,8 @@ def save_confusion_matrix(counts: dict[str, int]) -> None:
     fig, ax = plt.subplots(figsize=(8.5, 6.5))
     cmap = matplotlib.colors.ListedColormap([COLORS["mint"], "#f3ded8"])
     ax.imshow(cell_colors, cmap=cmap, vmin=0, vmax=1)
-    ax.set_xticks([0, 1], ["Reference: caries", "Reference: no caries"])
-    ax.set_yticks([0, 1], ["AI positive", "AI negative"])
+    ax.set_xticks([0, 1], ["Reference: disease", "Reference: no disease"])
+    ax.set_yticks([0, 1], ["PSR positive", "PSR negative"])
     ax.tick_params(length=0, labelsize=11)
     for row in range(2):
         for column in range(2):
@@ -135,7 +135,7 @@ def save_confusion_matrix(counts: dict[str, int]) -> None:
     ax.grid(which="minor", color="white", linewidth=8)
     ax.tick_params(which="minor", bottom=False, left=False)
     ax.set_title(
-        "Confusion matrix: fictional bitewing AI study",
+        "Confusion matrix: fictional PSR screening study",
         loc="left",
         fontsize=18,
         fontweight="bold",
@@ -148,24 +148,25 @@ def save_confusion_matrix(counts: dict[str, int]) -> None:
 
 
 def save_threshold_plot() -> None:
-    with (DATA / "fictional_threshold_performance.csv").open(newline="", encoding="utf-8") as handle:
+    with (DATA / "fictional_psr_cutoff_performance.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    thresholds = np.array([float(row["threshold"]) for row in rows])
+    cutoffs = np.array([int(row["cutoff"]) for row in rows])
     sensitivity = np.array([float(row["sensitivity"]) for row in rows]) * 100
     specificity = np.array([float(row["specificity"]) for row in rows]) * 100
 
     fig, ax = plt.subplots(figsize=(10.5, 5.8))
-    ax.plot(thresholds, sensitivity, marker="o", linewidth=3, color=COLORS["coral"], label="Sensitivity")
-    ax.plot(thresholds, specificity, marker="o", linewidth=3, color=COLORS["teal"], label="Specificity")
-    ax.axvline(0.50, color=COLORS["gold"], linestyle="--", linewidth=2, label="Example threshold")
-    ax.set_ylim(45, 102)
-    ax.set_xlabel("AI classification threshold")
+    ax.plot(cutoffs, sensitivity, marker="o", linewidth=3, color=COLORS["coral"], label="Sensitivity")
+    ax.plot(cutoffs, specificity, marker="o", linewidth=3, color=COLORS["teal"], label="Specificity")
+    ax.axvline(3, color=COLORS["gold"], linestyle="--", linewidth=2, label="Example cutoff: PSR >= 3")
+    ax.set_xticks(cutoffs, [f">= {cutoff}" for cutoff in cutoffs])
+    ax.set_ylim(35, 102)
+    ax.set_xlabel("PSR code used to define a positive screen")
     ax.set_ylabel("Performance (%)")
     ax.grid(color=COLORS["grid"], alpha=0.8)
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, ncol=3, loc="lower center")
     ax.set_title(
-        "Threshold choice changes diagnostic performance",
+        "PSR cutoff choice changes screening performance",
         loc="left",
         fontsize=19,
         fontweight="bold",
@@ -175,7 +176,7 @@ def save_threshold_plot() -> None:
     ax.text(
         0,
         1.02,
-        "Lower thresholds detect more lesions but may increase false-positive flags",
+        "Lower cutoffs increase sensitivity but may classify more disease-free patients as screen positive",
         transform=ax.transAxes,
         color=COLORS["muted"],
         fontsize=11,
@@ -188,11 +189,14 @@ def save_threshold_plot() -> None:
 def write_results(metrics: dict[str, float], counts: dict[str, int]) -> None:
     total = sum(counts.values())
     lines = [
-        "# Fictional Bitewing AI Results",
+        "# Fictional PSR Periodontal Screening Results",
         "",
         "Educational example only; these results are not from a clinical study.",
         "",
-        f"- Total radiographs: {total}",
+        "- Index test: highest PSR sextant code",
+        "- Positive screen: PSR >= 3",
+        "- Reference standard: fictional comprehensive periodontal examination",
+        f"- Total patients: {total}",
         f"- True positives: {counts['True Positive']}",
         f"- False positives: {counts['False Positive']}",
         f"- True negatives: {counts['True Negative']}",
@@ -207,8 +211,8 @@ def write_results(metrics: dict[str, float], counts: dict[str, int]) -> None:
             "",
             "## Interpretation",
             "",
-            "At this fictional threshold, the model prioritizes sensitivity while maintaining moderate-to-high specificity. "
-            "False negatives remain important because missed proximal lesions could delay clinical review. "
+            "At the fictional PSR >= 3 cutoff, the screening approach prioritizes sensitivity while maintaining moderate-to-high specificity. "
+            "False negatives remain important because a negative screen in a patient with disease could delay comprehensive periodontal assessment. "
             "PPV and NPV depend on disease prevalence and may change in another population.",
         ]
     )

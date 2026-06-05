@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from generate_analysis import calculate_metrics  # noqa: E402
 
 
-def test_fictional_bitewing_metrics() -> None:
+def test_fictional_periodontal_metrics() -> None:
     metrics = calculate_metrics(
         {
             "True Positive": 72,
@@ -32,5 +32,5 @@ def test_fictional_bitewing_metrics() -> None:
 
 
 if __name__ == "__main__":
-    test_fictional_bitewing_metrics()
+    test_fictional_periodontal_metrics()
     print("All Python diagnostic accuracy tests passed.")

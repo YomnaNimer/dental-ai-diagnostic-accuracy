@@ -1,8 +1,11 @@
-# Fictional Bitewing AI Results
+# Fictional PSR Periodontal Screening Results
 
 Educational example only; these results are not from a clinical study.
 
-- Total radiographs: 200
+- Index test: highest PSR sextant code
+- Positive screen: PSR >= 3
+- Reference standard: fictional comprehensive periodontal examination
+- Total patients: 200
 - True positives: 72
 - False positives: 18
 - True negatives: 102
@@ -19,4 +22,4 @@ Educational example only; these results are not from a clinical study.
 
 ## Interpretation
 
-At this fictional threshold, the model prioritizes sensitivity while maintaining moderate-to-high specificity. False negatives remain important because missed proximal lesions could delay clinical review. PPV and NPV depend on disease prevalence and may change in another population.
+At the fictional PSR >= 3 cutoff, the screening approach prioritizes sensitivity while maintaining moderate-to-high specificity. False negatives remain important because a negative screen in a patient with disease could delay comprehensive periodontal assessment. PPV and NPV depend on disease prevalence and may change in another population.

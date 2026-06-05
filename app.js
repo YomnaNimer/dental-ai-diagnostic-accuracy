@@ -18,6 +18,7 @@ const inputs = ["tp", "fp", "tn", "fn"].reduce((result, key) => {
   result[key] = document.getElementById(key);
   return result;
 }, {});
+const psrInputs = Array.from(document.querySelectorAll(".psr-select"));
 
 function formatPercent(value) {
   return value === null ? "Not defined" : `${(value * 100).toFixed(1)}%`;
@@ -62,7 +63,7 @@ function updateCalculator() {
     document.getElementById("research-note").textContent =
       metrics.total === 0
         ? "No interpretation is available until observations are entered."
-        : `In this sample of ${metrics.total} radiographs, the AI correctly classified ${metrics.tp + metrics.tn}. Predictive values should be interpreted alongside the ${(metrics.prevalence * 100).toFixed(1)}% sample prevalence and should not be assumed to transfer unchanged to another clinical population.`;
+        : `In this fictional sample of ${metrics.total} patients, the PSR threshold correctly classified ${metrics.tp + metrics.tn}. Predictive values should be interpreted alongside the ${(metrics.prevalence * 100).toFixed(1)}% sample prevalence and should not be assumed to transfer unchanged to another clinical population.`;
   } catch (error) {
     document.getElementById("validation-message").textContent = error.message;
   }
@@ -78,10 +79,21 @@ function loadPreset(name) {
   updateCalculator();
 }
 
+function updatePsrSummary() {
+  const highestCode = Math.max(...psrInputs.map((input) => Number(input.value)));
+  const positive = highestCode >= 3;
+  document.getElementById("highest-psr").textContent = highestCode;
+  const result = document.getElementById("psr-screen-result");
+  result.textContent = positive ? "Screen positive" : "Screen negative";
+  result.classList.toggle("negative", !positive);
+}
+
 Object.values(inputs).forEach((input) => input.addEventListener("input", updateCalculator));
+psrInputs.forEach((input) => input.addEventListener("change", updatePsrSummary));
 document.querySelectorAll(".preset").forEach((button) => {
   button.addEventListener("click", () => loadPreset(button.dataset.preset));
 });
 document.getElementById("reset-button").addEventListener("click", () => loadPreset("balanced"));
 
 updateCalculator();
+updatePsrSummary();
