@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive educational calculator for evaluating diagnostic accuracy in dental AI studies.">
+  <title>Dental AI Diagnostic Accuracy Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <span class="brand-mark">YN</span>
+      <span>
+        <strong>Dental AI Evaluation Lab</strong>
+        <small>Diagnostic accuracy calculator</small>
+      </span>
+    </div>
+    <a href="https://github.com/YomnaNimer/dental-ai-diagnostic-accuracy">GitHub repository</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="kicker">Interactive Research Tool</p>
+        <h1>Evaluate a dental AI diagnostic test.</h1>
+        <p>Enter confusion-matrix counts to calculate sensitivity, specificity, predictive values, accuracy, prevalence, and F1 score. The fictional example represents an AI model screening bitewing radiographs for interproximal caries.</p>
+      </div>
+      <aside>
+        <strong>Educational use only</strong>
+        <p>This calculator uses aggregate fictional data. It does not provide a diagnosis or validate a model for clinical use.</p>
+      </aside>
+    </section>
+
+    <section class="tool-layout" aria-label="Diagnostic accuracy calculator">
+      <div class="input-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Study Data</p>
+            <h2>Confusion matrix counts</h2>
+          </div>
+          <button class="secondary-button" id="reset-button" type="button">Reset example</button>
+        </div>
+
+        <div class="preset-row" aria-label="Example datasets">
+          <button class="preset active" type="button" data-preset="balanced">Bitewing AI example</button>
+          <button class="preset" type="button" data-preset="screening">High-sensitivity screening</button>
+          <button class="preset" type="button" data-preset="specific">High-specificity review</button>
+        </div>
+
+        <div class="input-grid">
+          <label class="tp">
+            <span>True Positive (TP)</span>
+            <small>Caries present, AI flags caries</small>
+            <input id="tp" type="number" min="0" step="1" value="72">
+          </label>
+          <label class="fp">
+            <span>False Positive (FP)</span>
+            <small>No caries, AI flags caries</small>
+            <input id="fp" type="number" min="0" step="1" value="18">
+          </label>
+          <label class="fn">
+            <span>False Negative (FN)</span>
+            <small>Caries present, AI misses caries</small>
+            <input id="fn" type="number" min="0" step="1" value="8">
+          </label>
+          <label class="tn">
+            <span>True Negative (TN)</span>
+            <small>No caries, AI does not flag caries</small>
+            <input id="tn" type="number" min="0" step="1" value="102">
+          </label>
+        </div>
+
+        <p class="validation-message" id="validation-message" role="status"></p>
+      </div>
+
+      <div class="matrix-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Live Result</p>
+            <h2>Confusion matrix</h2>
+          </div>
+          <span class="sample-size" id="sample-size">n = 200</span>
+        </div>
+
+        <div class="matrix" aria-label="Confusion matrix">
+          <span></span>
+          <strong>Reference: caries</strong>
+          <strong>Reference: no caries</strong>
+          <strong>AI positive</strong>
+          <div class="matrix-cell tp"><span>True positive</span><b id="matrix-tp">72</b></div>
+          <div class="matrix-cell fp"><span>False positive</span><b id="matrix-fp">18</b></div>
+          <strong>AI negative</strong>
+          <div class="matrix-cell fn"><span>False negative</span><b id="matrix-fn">8</b></div>
+          <div class="matrix-cell tn"><span>True negative</span><b id="matrix-tn">102</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <p class="kicker">Calculated Results</p>
+        <h2>Diagnostic performance</h2>
+      </div>
+      <div class="metric-grid" id="metric-grid"></div>
+    </section>
+
+    <section class="interpretation-section">
+      <div>
+        <p class="kicker">Interpretation</p>
+        <h2>What the results mean</h2>
+      </div>
+      <div class="interpretation-grid">
+        <article>
+          <strong id="sensitivity-text">90.0%</strong>
+          <h3>Sensitivity</h3>
+          <p>Among radiographs with caries, the proportion correctly flagged by the AI.</p>
+        </article>
+        <article>
+          <strong id="specificity-text">85.0%</strong>
+          <h3>Specificity</h3>
+          <p>Among radiographs without caries, the proportion correctly left unflagged.</p>
+        </article>
+        <article>
+          <strong id="predictive-text">80.0% / 92.7%</strong>
+          <h3>PPV and NPV</h3>
+          <p>The reliability of positive and negative AI results in this fictional study sample.</p>
+        </article>
+      </div>
+      <p class="research-note" id="research-note"></p>
+    </section>
+
+    <section class="methods-section">
+      <div>
+        <p class="kicker">Research Methods</p>
+        <h2>Core formulas</h2>
+      </div>
+      <dl>
+        <div><dt>Sensitivity</dt><dd>TP / (TP + FN)</dd></div>
+        <div><dt>Specificity</dt><dd>TN / (TN + FP)</dd></div>
+        <div><dt>PPV</dt><dd>TP / (TP + FP)</dd></div>
+        <div><dt>NPV</dt><dd>TN / (TN + FN)</dd></div>
+        <div><dt>Accuracy</dt><dd>(TP + TN) / Total</dd></div>
+        <div><dt>F1 score</dt><dd>2TP / (2TP + FP + FN)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created by Yomna Nimer, DDS, as a dental research portfolio demonstration.</p>
+  </footer>
+
+  <script src="metrics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
